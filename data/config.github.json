@@ -190,7 +190,7 @@
       "link": {
         "title": "Horizon 每日资讯 #{date}",
         "text": "今日从 #{all_items} 条内容中精选 #{important_items} 条资讯，点击查看完整日报。",
-        "messageUrl": "https://xpc254.github.io/Horizon/"
+        "messageUrl": "https://xpc254.github.io/Horizon/__DATE_PATH__/summary-zh.html"
       }
     },
     "headers": ""
