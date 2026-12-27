@@ -30,7 +30,10 @@ jobs:
         run: uv sync
 
       - name: Prepare GitHub Actions config
-        run: cp data/config.github.json data/config.json
+        run: |
+          cp data/config.github.json data/config.json
+          DATE_PATH=$(date -u +'%Y/%m/%d')
+          sed -i "s|__DATE_PATH__|${DATE_PATH}|g" data/config.json
 
       - name: Run Horizon
         env:
