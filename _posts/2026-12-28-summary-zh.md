@@ -6,269 +6,306 @@ lang: zh
 ---
 
 {% raw %}
-> 从 43 条内容中筛选出 10 条重要资讯。
+> 从 48 条内容中筛选出 12 条重要资讯。
 
 ---
 
 **科技新闻**
-1. [Asahi Linux 7.4 进展报告：触控板与音频逆向工程](#item-tech-news-1) ⭐️ 8.0/10
-2. [特朗普拒签芯片出口管制法案，法案仍将自动成法](#item-tech-news-2) ⭐️ 8.0/10
-3. [报告称 M4 Max 上 Linux 续航最高达 macOS 的 2.8 倍](#item-tech-news-3) ⭐️ 7.0/10
-4. [Anthropic 承认 Claude Desktop 测试 Umber Finch 设备检查模块](#item-tech-news-4) ⭐️ 7.0/10
-5. [JSON Huang：在 GPU 上用并行前缀和解析 JSON](#item-tech-news-5) ⭐️ 7.0/10
-6. [SHA-512 缩减步数碰撞攻击取得新进展](#item-tech-news-6) ⭐️ 7.0/10
-7. [英伟达 AI 芯片占全球 EUV 产能升至 6%–9%](#item-tech-news-7) ⭐️ 7.0/10
-8. [SK 海力士提前量产 HBM4E，八层 32 GB 版本先行](#item-tech-news-8) ⭐️ 7.0/10
-9. [OpenAI 称其 AI 证明 BSD 猜想更强形式](#item-tech-news-9) ⭐️ 7.0/10
+1. [Starlink 终端破解演讲披露当日修复与加固](#item-tech-news-1) ⭐️ 8.0/10
+2. [OpenSSH 10.7 发布：空前修复量与经典密码学初步应对](#item-tech-news-2) ⭐️ 8.0/10
+3. [Ansible Galaxy 官方注册表被曝遭入侵并离线](#item-tech-news-3) ⭐️ 8.0/10
+4. [Cacti 严重漏洞：特定 nginx 配置下可免登录创建管理员](#item-tech-news-4) ⭐️ 8.0/10
+5. [DeepSeek 工程师长文引发热议：译文准确性与开放模型](#item-tech-news-5) ⭐️ 7.0/10
+6. [Linux man-pages 项目因资金短缺停止维护](#item-tech-news-6) ⭐️ 7.0/10
+7. [Claude Desktop 被曝内置 Umber Finch 加密检查模块](#item-tech-news-7) ⭐️ 7.0/10
+8. [FastAPI 通过 FastMCP 支持 MCP 工具](#item-tech-news-8) ⭐️ 7.0/10
+9. [特朗普拒签芯片出口管制法案，仍将自动成法](#item-tech-news-9) ⭐️ 7.0/10
+10. [中国通报 Windows AI 开发环境挖矿窃密木马](#item-tech-news-10) ⭐️ 7.0/10
 
-**财经新闻**
-1. [前 11 月工业企业利润增长 14.8%，电子设备利润翻倍](#item-finance-news-1) ⭐️ 7.0/10
+**科技博客**
+1. [MAGI-2 在 vLLM-Omni 上的 Day-0 MoE 部署与诊断](#item-tech-blog-1) ⭐️ 7.0/10
+2. [从厂商分支到原生插件：vLLM Ascend 架构演进](#item-tech-blog-2) ⭐️ 7.0/10
 
 ---
 
 ## 科技新闻
 
 <a id="item-tech-news-1"></a>
-### [Asahi Linux 7.4 进展报告：触控板与音频逆向工程](https://asahilinux.org/2026/12/progress-report-7-4/) ⭐️ 8.0/10
+### [Starlink 终端破解演讲披露当日修复与加固](https://events.ccc.de/congress/2026/hub/en/event/40c3-3336-a-spacex-odyssey-hacking-the-starlink-user-terminal/) ⭐️ 8.0/10
 
-面向 Apple Silicon Mac 的 Asahi Linux 项目发布 7.4 进展报告，重点介绍硬件支持与逆向工程工作，涉及触控板/Taptic Engine 以及音频采样率处理。对在 M 系列 Mac 上运行或移植 Linux 的开发者和用户，这些细节有助于理解输入设备反馈和音频路径的实现难点。报告属于项目阶段性更新，目前不能据此认定相关能力已覆盖所有机型或达到稳定状态。
+40C3 的一场演讲公开了对 Starlink 用户终端（Dish）的破解研究。社区评论称，SpaceX 在收到报告当天修复了 TFTP 守护进程，支付 10 万美元赏金，并将两名学生请到雷德蒙德，用 PAC、MDWE 和 seccomp 加固其余软件栈。上述修复、赏金和加固细节来自评论者对演讲的转述，现有材料未提供独立确认。
 
-hackernews · hjun1052 · 12月27日 10:13 · [社区讨论](https://news.ycombinator.com/item?id=51072336)
+hackernews · ersinesen · 12月28日 13:07 · [社区讨论](https://news.ycombinator.com/item?id=51086990)
 
-**「背景」** Asahi Linux 旨在让 Linux 能在 Apple Silicon Mac 上运行，并定期发布进展报告说明内核与硬件逆向工程情况。官方报告指出，Taptic Engine 通过 HID 请求配置，且可复用触控板发送 HID 报告的同一接口，因此触控板与振动反馈的驱动工作可在同一套 HID 通信框架下理解。
+**「背景」** Starlink 用户终端（常称 Dish）是用户接入卫星星座的入口，SpaceX 使用带硬件支持客户端凭证的 mTLS 防止未授权设备接入。一份演讲简报指出，利用该终端需要直接访问其网络，可通过以太网或把随附路由器切入旁路模式实现。
 
-**「影响」** 对 Apple Silicon Mac 上的 Linux 用户和移植者，触控板/Taptic Engine 与音频采样率属于日常输入和音频播放的直接体验环节，相关逆向结果会影响驱动测试、适配范围与问题定位。不过本次材料没有给出跨机型兼容性或稳定性的结论，用户仍需按具体机型和版本验证。
-
-**「社区讨论」** 评论普遍称赞报告的技术深度，尤其是触控板/Taptic Engine 机理和音频采样率部分；同时有用户表示，虽认可 Asahi Linux，但因 Touch ID 尚未支持或担心休眠耗电而暂缓安装，并询问近期版本的续航改进。
+**「社区讨论」** 部分评论者赞赏响应速度，指出报告当天即修复 TFTP 守护进程、支付 10 万美元并将两名学生带到雷德蒙德加固软件栈，认为多数 IoT 和路由器厂商远做不到。另有评论者质疑为何先向 SpaceX 报告而没有告知乌克兰方面。
 
 <details><summary>参考链接</summary>
 <ul>
-<li><a href="https://asahilinux.org/2026/12/progress-report-7-4/">Progress Report : Linux 7 . 4 - Asahi Linux</a></li>
+<li><a href="https://events.ccc.de/congress/2026/hub/en/event/40c3-3336-a-spacex-odyssey-hacking-the-starlink-user-terminal/">A SpaceX Odyssey: Hacking the Starlink User Terminal - 40 C 3</a></li>
+<li><a href="https://gerfalk.com/briefs/hacking-the-starlink-user-terminal/">Hacking the Starlink User Terminal · Gerfalk</a></li>
 
 </ul>
 </details>
 
-**标签**: `#Asahi Linux`, `#Apple Silicon`, `#Linux kernel`, `#reverse engineering`, `#hardware support`
+**标签**: `#Starlink`, `#embedded security`, `#vulnerability disclosure`, `#exploit mitigation`, `#hardware hacking`
 
 ---
 
 <a id="item-tech-news-2"></a>
-### [特朗普拒签芯片出口管制法案，法案仍将自动成法](https://apnews.com/article/trump-china-chips-nvidia-controls-c71d4ef00d5decd2a4ab04734edd265d) ⭐️ 8.0/10
+### [OpenSSH 10.7 发布：空前修复量与经典密码学初步应对](https://www.openssh.org/releasenotes.html) ⭐️ 8.0/10
 
-美国总统特朗普表示不会签署《2026 年出口管制现代化法案》，但也不行使否决权；按所引报道，该法案将于 2027 年 1 月 1 日自动成法。法案把此前多由商务部行政规则实施的对华 AI 芯片限制写入联邦法律，明确总处理性能（TPP）、DRAM 带宽等门槛，并禁止英伟达 Blackwell 级别等顶级 AI 芯片对华出口。法案还要求在受控出口芯片上加入位置验证等追踪机制、对受关注国家实体远程租用受控 AI 算力实施许可证管理，并将同型号受控芯片对华及澳门的累计出货量限制在美国交付量的 50%以内。适用范围延伸至 ASML、东京威力科创等盟友设备商的新设备与维护服务，要求盟友在 150 天内（最多延长 90 天）对齐出口管制，同时给予三星和 SK 海力士在华存储工厂年度许可豁免；法案还把模型蒸馏纳入打击范围，将单次违规民事罚款上限提高至 120 万美元或交易额的 4 倍，并要求商务部在核发许可证前 15 天向国会提交申请及拟核发许可证副本。
+OpenSSH 10.7 已发布。讨论中引用的发布说明称，该版本包含“空前数量”的缺陷修复，其中部分具有安全影响；在 OpenSSH 10.6 到 10.7 之间的 2.5 个月内，提交的变更数量超过了整个 2025 年。发布说明还称，这是 OpenSSH 项目对经典密码学不确定性的初步回应，尤其针对有限域密码学和 256 位素数域椭圆曲线密码学，并非已完成迁移。
 
-telegram · zaihuapd · 12月28日 01:01
+hackernews · hellcow · 12月28日 13:41 · [社区讨论](https://news.ycombinator.com/item?id=51087429)
 
-**「背景」** 此前美国对华先进 AI 芯片出口限制主要依靠商务部行政规则，行政部门可在一定范围内调整限制或发放许可。据 AP 报道，参议院一致通过后，众议院以 331 比 0 通过该法案并送交总统；特朗普拒绝签署但不动用否决权，使法案得以继续走完生效程序。
+**「背景」** OpenSSH 是完整实现 SSH 协议 2.0 的软件，包含 sftp 客户端和服务器支持，因此其密钥、签名和默认参数的变化会影响大量远程登录与文件传输部署（tool-1-1）。第三方报道称，10.7 将 ECDSA P-384 设为默认密钥类型，并加入后量子签名选项（tool-1-3）；这些是外部概述，具体兼容性仍应以官方发布说明和实际测试为准。
 
-**「影响」** 对英伟达等先进 AI 芯片厂商及其客户而言，向中国或澳门交付受控芯片将不再适用通用许可批量放行，而需逐笔申请并受 50%出货比例约束；向受关注国家实体提供远程 AI 算力的云服务商，也需遵守法案要求的 60 天最终规则下的许可管理。ASML、东京威力科创等设备商还需为已售设备的维护和技术服务纳入许可管理。
+**「影响」** 由于 10.7 被定位为对经典密码学不确定性的初步回应，仍依赖 256 位素数域有限域或椭圆曲线算法的部署不能将其视为完成迁移；在后续版本和更明确指引出现前，需要继续评估现有密钥与算法配置的风险。
+
+**「社区讨论」** 评论者欢迎在该层移除压缩，认为这符合关注点分离并减少密码学隐患；也有人询问转向 ECDSA 后 nonce 重用及虚拟机随机源（如 virtio-rng）的运维指引。另有评论者提醒，此类更新可能要数月才能扩散到各发行版且通信两端都须升级，并分享了 Ubuntu 24.04 的 post-quantum 预览 PPA（其中 openssh-pq 包当前为 10.6p2）以及对 Noise 协议的兴趣。
 
 <details><summary>参考链接</summary>
 <ul>
-<li><a href="https://www.yahoo.com/news/politics/articles/trump-says-won-t-sign-215410752.html">Trump says he won’t sign chips export control bill but it will become...</a></li>
-<li><a href="https://www.cnbc.com/2026/12/22/trump-ai-chip-export-controls-bill-china-nvidia.html">Trump noncommittal on AI chip export bill</a></li>
+<li><a href="https://www.openssh.org/releasenotes.html">OpenSSH: Release Notes</a></li>
+<li><a href="https://vinish.dev/openssh-10-7-released-post-quantum-p384">OpenSSH 10.7 Released With P-384 Default Keys and Many ...</a></li>
 
 </ul>
 </details>
 
-**标签**: `#export-controls`, `#semiconductors`, `#ai-chips`, `#us-china-policy`, `#nvidia`
+**标签**: `#OpenSSH`, `#post-quantum cryptography`, `#security updates`, `#elliptic-curve cryptography`, `#software release`
 
 ---
 
 <a id="item-tech-news-3"></a>
-### [报告称 M4 Max 上 Linux 续航最高达 macOS 的 2.8 倍](https://axxzywastaken.github.io/aurora-feed/) ⭐️ 7.0/10
+### [Ansible Galaxy 官方注册表被曝遭入侵并离线](https://lava.security/blog/ansible-galaxy-compromise) ⭐️ 8.0/10
 
-开发者 cwaffles 的报告称，M4 Max 在 Linux 下空闲功耗为 2.56W，低于 macOS 的 4.78W，约低 46%，据此估算空闲续航为 39 小时对 21 小时；文章标题则称电池续航最高可达 2.8 倍。作者还称静态桌面下 GPU 唤醒次数为零，后台任务运行在能效核上。测试是在低亮度和每次 12 秒采样的条件下完成的，因此结果只反映特定空闲场景，不能等同于持续负载下的整机续航。
+Ansible 官方 Galaxy 注册表被报道遭到入侵，分析摘要提示使用该仓库获取 collection 和 role 的工程团队核验已下载内容的完整性。事件被列为软件供应链安全事件，但原始材料未提供攻击手法、受影响范围或发布方确认。
 
-hackernews · cwaffles · 12月28日 00:56 · [社区讨论](https://news.ycombinator.com/item?id=51080048)
+hackernews · geerlingguy · 12月28日 17:00 · [社区讨论](https://news.ycombinator.com/item?id=51090466)
 
-**「背景」** Asahi Linux 是将 Linux 内核及相关软件移植到 Apple Silicon Mac 的项目，其 M4 系列功能支持页面跟踪 M4、M4 Pro、M4 Max 等机型的支持情况与上游化进展。据 Linux Journal 报道，Linux 7.5 已为 M4 Pro、M4 Max 和 M5 Mac 的原生支持奠定基础，并指出完整电源管理对 MacBook 的续航、散热和休眠唤醒尤为关键。
+**「背景」** Ansible Galaxy 是 Ansible collection 的公共注册表。根据 Lava Security 的披露及后续报道，攻击者于 2026 年 12 月 7 日利用零日漏洞攻入其生产基础设施，Lava 于 12 月 26 日发现，Galaxy 随后离线；风险在于恶意更新可能通过受信任 collection 分发。
 
-**「影响」** 对在 M4 Max MacBook 上运行 Linux 的用户而言，这一结果若能在更完整测试中复现，主要意义在于轻负载与待机场景的功耗下降；在据此判断全天续航前，仍需正常亮度、更长时间和混合负载的验证。
+**「影响」** 对于依赖 Galaxy 安装或更新 collection 的团队，注册表在维护通知后近 35 小时仍返回 HTTP 503，论坛工作人员称恢复尚无时间表，并给出了不依赖 hub 的安装方式。团队需核验已从 Galaxy、镜像或缓存取得的 collection 与 role；报道同时称 StepSecurity 对官方容器镜像的检查未发现异常网络活动或持久化尝试。
 
-**「社区讨论」** kbuck 认为，如果这些数字经得起验证，MacBook 配 Linux 会成为更强的开发者笔记本选择；dude3 则报告在 14 英寸 M2 Pro 机型上使用 Asahi Linux 的体验接近 macOS，支持刘海和 120Hz，调整 CPU 调频后续航表现良好。
+**「社区讨论」** 有评论者表示，其先前给出的、用于查看系统上已安装 collection 和 role 的版本、路径、来源与日期的检查说明已无法访问，遂将相同内容转帖到 Ansible 论坛。另一名评论者则认为，包管理仓库当前处于最高风险之列。
 
 <details><summary>参考链接</summary>
 <ul>
-<li><a href="https://en.wikipedia.org/wiki/Asahi_Linux">Asahi Linux - Wikipedia</a></li>
-<li><a href="https://www.linuxjournal.com/content/linux-75-lays-groundwork-native-apple-m4-pro-m4-max-and-m5-mac-support">Linux 7.5 Lays the Groundwork for Native Apple M4 Pro, M4 Max ...</a></li>
-<li><a href="https://asahilinux.org/docs/platform/feature-support/m4/">M4 Series Feature Support (incl. A18 Pro) - Asahi Linux ...</a></li>
+<li><a href="https://lava.security/blog/ansible-galaxy-compromise">Lava Uncovers Breach of Ansible ’s Official Registry | LAVA</a></li>
+<li><a href="https://www.stephane-robert.info/en/post/ansible-galaxy-compromised/">Ansible Galaxy breach: what we know and how to check your ...</a></li>
+<li><a href="https://www.codewithkarani.com/blog/ansible-galaxy-breach-offline-check-collections-since-7-december">Ansible Galaxy breach: registry offline, check collections ...</a></li>
+<li><a href="https://insight.tmcnet.com/insight/security-incident-keeps-ansible-galaxy-offline-delays-releases-698822">Security Incident Keeps Ansible Galaxy Offline, Delays ...</a></li>
+<li><a href="https://runtimewire.com/article/ansible-galaxy-returns-http-503-nearly-35-hours-after-maintenance-notice">Ansible Galaxy returns HTTP 503 nearly 35 hours after ...</a></li>
 
 </ul>
 </details>
 
-**标签**: `#Apple Silicon`, `#Linux`, `#Power Management`, `#Asahi Linux`, `#Hardware`
+**标签**: `#security`, `#supply-chain`, `#ansible`, `#open-source`, `#incident-response`
 
 ---
 
 <a id="item-tech-news-4"></a>
-### [Anthropic 承认 Claude Desktop 测试 Umber Finch 设备检查模块](https://twitter.com/addyosmani/status/2137276318526148657) ⭐️ 7.0/10
+### [Cacti 严重漏洞：特定 nginx 配置下可免登录创建管理员](https://thehackernews.com/2026/12/critical-cacti-flaw-lets-attackers.html) ⭐️ 8.0/10
 
-Anthropic 确认，最近在部分 Claude Desktop 账号上运行的「Umber Finch」设备检查属于一项测试，目的是识别账号农场以及转售 Claude 访问权限的滥用者；该公司称其未读取聊天内容，并已关闭该测试。根据 Telegram 频道的转述，Windows 版离线测试中该模块执行了 153 次系统查询并生成 136 个字段的报告，涵盖系统语言与时区、设备唯一标识、硬件、代理与监听端口、键鼠操作、安全启动与 TPM 状态、虚拟机特征，还检测 7890 端口以判断是否运行 Clash 等代理内核；此外，Claude Code 命令行版另有采集逻辑，包含账号 ID、工作目录和 Git 分支等。Anthropic 表示，目前未读取聊天内容，如果未来决定把这项检查纳入防滥用机制，会进一步说明其工作方式；「木马」这一说法来自社交媒体与社区讨论，尚未获得独立证实。
+Cacti 网络监控工具的 1.2.0 至 1.2.31 版本受到一个 CVSS 9.8 的严重漏洞影响：当 nginx 未先检查文件是否存在就把请求交给 PHP-FPM 时，攻击者无需登录即可创建永久管理员账户。公告已给出 nginx/PHP-FPM 配置缓解措施，但尚无修复版本，概念验证代码已公开；目前没有确认的攻击活动，也尚未分配 CVE，问题以 GHSA-qpc4-4j9q-wc9g 跟踪。
 
-hackernews · stefan\_ · 12月28日 02:32 · [社区讨论](https://news.ycombinator.com/item?id=51080837)
+telegram · zaihuapd · 12月28日 13:57
 
-**「背景」** 该模块是由第三方开发者对 Windows 版 Claude Desktop 进行拆解分析时发现的：LiteLoaderCC 项目的作者报告，在应用内找到 Umber Finch 模块，并在离线测试中观察到它发出 153 次系统查询、汇总出 136 个字段的报告。Anthropic 随后的声明相当于承认该模块存在于其桌面客户端中，但将它定位为临时测试，而非常规功能。
+**「背景」** 该漏洞只在特定部署方式下成立：只有 nginx 未先检查目标文件是否存在就把请求交给 PHP-FPM 时，才会暴露攻击面。GitHub 于 2026 年 12 月 27 日发布了跟踪编号为 GHSA-qpc4-4j9q-wc9g 的公告。相关报道指出，设置 cgi.fix\_pathinfo=0 可在实验室中阻断攻击路径，但该设置作用于整个 PHP-FPM 池，启用前需测试同池的其他应用。
 
-**「影响」** 对在 Windows 上使用 Claude Desktop 的用户而言，该模块所覆盖的设备唯一标识、代理和监听端口、TPM 与安全启动状态以及虚拟机特征，都是刻画运行环境的敏感信息，因此在虚拟化环境或受监管网络中部署该客户端时，需要把这些字段纳入评估；由于 Anthropic 只表示「已关闭这项测试」，并称若纳入防滥用机制将进一步说明，目前无法确定这些查询是否会以其他形式恢复。
-
-**「社区讨论」** 评论者 tekacs 给出其理解的技术细节：应用内附带了一个约 255 KB 的加密二进制文件 resources/umber-finch.bin，本地没有解密密钥，只有在服务端开启闸门时，才通过 /device\_check\_token 下发密钥，上报内容同样加密，使抓包也无法查看具体发送了什么；他同时强调，无论上报数据是否恶意，这种交付方式本身值得质疑。另一位评论者 kindledomicile 表示未在 Claude Desktop 中找到关闭遥测的设置，并指出该应用能直接接触 IDE 与源代码，风险量级不同于游戏反作弊；用户 Humans 则更一般地主张，任何连接第三方推理提供方的 Claude Code 类工具，实际上都等于把 shell 交给了外部。
+**「影响」** 由于 PoC 已公开而补丁尚未发布，暴露在受影响配置下的 Cacti 实例可能在管理员未察觉时被植入永久管理员账户；运营方应优先审查现有管理员账户和 SNMP 字符串，并收紧对 Cacti 的访问。
 
 <details><summary>参考链接</summary>
 <ul>
-<li><a href="https://dtf.ru/software/5500971-skrytaya-proverka-v-claude-desktop">В Claude Desktop нашли скрытую проверку... — Софт на DTF</a></li>
+<li><a href="https://thehackernews.com/2026/12/critical-cacti-flaw-lets-attackers.html">Critical Cacti Flaw Lets Attackers Create Admin Accounts Without...</a></li>
+<li><a href="https://1275.ru/vulnerability/oshibka-cacti-za-nginx-dayot-sozdat-administratora-bez-vhoda_66702">Ошибка Cacti за nginx даёт создать администратора без входа</a></li>
 
 </ul>
 </details>
 
-**标签**: `#AI privacy`, `#telemetry`, `#Claude Desktop`, `#software security`, `#trust`
+**标签**: `#security vulnerability`, `#Cacti`, `#nginx`, `#PHP-FPM`, `#network monitoring`
 
 ---
 
 <a id="item-tech-news-5"></a>
-### [JSON Huang：在 GPU 上用并行前缀和解析 JSON](http://chunkofcoal.com/posts/gpu-json/) ⭐️ 7.0/10
+### [DeepSeek 工程师长文引发热议：译文准确性与开放模型](https://www.fredgao.com/p/inside-the-mind-of-a-deepseek-engineer) ⭐️ 7.0/10
 
-文章“JSON Huang”介绍了一种把 JSON 解析映射到 GPU 的并行前缀和（prefix sum/scan）算法，并配套了 \`pleasant\` 库；作者表示该系列的动机是分享底层算法，同时也展示这个库。面对读者索要基准测试的反馈，作者称正在本地改进解析器，目标是同时在原始吞吐量和能效上超过 simdjson，并用 \`graph.profile\(\)\` 查看计算图各阶段的 GPU 时间。现有讨论中尚未给出这些端到端对比的完整数据。
+一位 DeepSeek 工程师撰写的反思性长文在 Hacker News 上引发讨论，来源将其描述为对 AI 行业与实验室文化的第一手观察，而非技术发布或产品公告。由于原文为中文，讨论既涉及文章观点，也涉及英译是否准确传达了作者的语气。所提供的材料中没有原文全文，也没有可核实的性能数据或产品变更细节。
 
-hackernews · matthewmatthew · 12月27日 16:51 · [社区讨论](https://news.ycombinator.com/item?id=51075712)
+hackernews · airhangerf15 · 12月28日 19:51 · [社区讨论](https://news.ycombinator.com/item?id=51093131)
 
-**「背景」** simdjson 是 CPU 端的 JSON 解析库，官方项目将其描述为利用 SIMD 指令每秒解析数 GB 的 JSON。GPU 解析的讨论因此常以它为性能基准，但两者执行位置不同，GPU 方案还需要把主机—设备数据传输计入成本。
+**「背景」** 据 Fred Gao 的页面介绍，文章作者是 DeepSeek 工程师刘胜与（Liu Shengyu），他在文中谈到中美 AI 竞赛、人类未来，以及一个如今已显得像“失去的黄金时代”的夏天（tool-1-1）。该文原发于作者的个人微信账号，数日内阅读量突破十万并登上知乎热榜，随后被译成英文和日文，这也解释了 Hacker News 上为何会出现关于译文的讨论（tool-1-2）。据网易智能报道，他曾为 V4.1 写完一段底层程序，随后估算 AI 还需半年到一年就能把同类编程工作做得比自己更好（tool-1-3）。
 
-**「影响」** 对考虑把 JSON 解析卸载到 GPU 的开发者，评论指出的实际门槛是：小文档的固定开销和数据传输可能吞掉并行收益，更值得测量的是大文件或大批量、且解析结果继续留在 GPU 上处理的场景；与 simdjson 比较时也必须计入主机—设备传输。
-
-**「社区讨论」** 评论者称赞前缀和对并行计算的讲解，但指出缺少计入数据传输的测量，尚不能判断相对 simdjson 的实际收益。ashvardanian 报告 StringZilla v6 候选版已提供 SIMD CPU 及 NVIDIA、AMD、Apple GPU 后端，并已用于 UStore 数据库引擎中处理行式 JSON 文档的分析场景。
+**「社区讨论」** 评论者 dwohnitmok 指出，英译弱化了原文语气：原句“我很开心，有种人类黄金时代的错觉”明确把黄金时代称作错觉，而英译读起来更乐观。另有读者 Xunjin 认为，开放模型能否在本地胜任普通工作者的简单任务，关系到“人力资源”，并认为到那时候大公司在这一领域的优势才会消退；jacquesm 则对文中“未来越来越难以看清”的判断表示共鸣，称自己过去能规划三到五年，现在连三个月都看不清。
 
 <details><summary>参考链接</summary>
 <ul>
-<li><a href="https://github.com/simdjson/simdjson">GitHub - simdjson/simdjson: Parsing gigabytes of JSON per ...</a></li>
+<li><a href="https://www.fredgao.com/p/inside-the-mind-of-a-deepseek-engineer">Inside the Mind of a DeepSeek Engineer - by Fred Gao</a></li>
+<li><a href="https://breezedong.substack.com/p/the-engineer-who-is-automating-his">DeepSeek Engineer&#x27;s Viral Essay on AI, Grief and Work</a></li>
+<li><a href="https://www.163.com/tech/article/L6VA80F400097U7T.html">DeepSeek工程师长文刷屏，戳中程序员心事：亲手把AI变强，再向自己的...</a></li>
 
 </ul>
 </details>
 
-**标签**: `#GPU computing`, `#JSON parsing`, `#parallel algorithms`, `#prefix sum`, `#performance engineering`
+**标签**: `#DeepSeek`, `#AI industry`, `#open-source AI`, `#AI lab culture`, `#translation`
 
 ---
 
 <a id="item-tech-news-6"></a>
-### [SHA-512 缩减步数碰撞攻击取得新进展](https://eprint.iacr.org/2026/3595) ⭐️ 7.0/10
+### [Linux man-pages 项目因资金短缺停止维护](https://lwn.net/ml/all/ay2sbs7hA4yy04_x@devuan/) ⭐️ 7.0/10
 
-一篇发布在 IACR ePrint 的新论文报告了对缩减步数 SHA-512 的改进碰撞攻击。该结果针对的是被削弱的版本，而完整 SHA-512 使用 80 步且并未被攻破，因此目前不应被视为对现行标准的实际破解，具体成本与适用范围仍需以论文原文为准。
+Linux man-pages 项目因资金不足已停止维护，这一长期存在且被广泛使用的文档资源目前处于无人维护状态。对需要查阅 Linux 系统接口和命令说明的开发者来说，现有文档将不再随相关内容更新。是否有新的资金或维护者接续，现有信息尚未说明。
 
-hackernews · quantumauditlab · 12月27日 11:10 · [社区讨论](https://news.ycombinator.com/item?id=51072633)
+hackernews · LawnGnome · 12月28日 20:16 · [社区讨论](https://news.ycombinator.com/item?id=51093501)
 
-**「背景」** SHA-512 是 NIST SHA-2 家族中的 64 位成员。根据公开摘要，此前针对标准 IV 的实用碰撞攻击只达到 36 步，而 37、38、39 步攻击仍停留在约 2^75.2、2^99.0 和 2^101 次压缩的理论成本。来自清华大学的 Sitong Yuan 与 Hongbo Yu 的新论文展示了带具体碰撞消息对的 37 步和 38 步实用攻击，成本分别为 2^52.39 和 2^53.58 次压缩，比此前记录推进两步。
+**「背景」** 据相关报道，维护者 Alejandro Colomar 已宣布临时且无限期停止 Linux man-pages 与 shadow 项目的工作，原因是他无法再从经济上维持这些工作。报道提到，项目赞助方从五家降至三家，总资金低于可持续水平；Colomar 还提到通货膨胀，以及 Linux 基金会和 Sovereign Tech Agency 缺乏支持。
 
-**「影响」** 对部署完整 SHA-512 的系统和应用而言，这一结果不构成需要迁移或更换哈希算法的依据；它的实际意义在于更新缩减步数 SHA-512 的安全裕度估计，并提醒评估者不要把弱化版本上的攻击成本直接外推到完整 80 步算法。
+**「影响」** 该项目记录 Linux 内核和 GNU C 库提供的用户空间 API，因此依赖手册页查阅系统调用和 C 库接口的开发者，日后需要把现有页面视为可能落后于内核与 glibc 变化的资料，并在升级或排查兼容性问题时交叉核对其他来源。
 
-**「社区讨论」** 多条评论强调完整 80 步版本未被攻破，并围绕缩减步数攻击的进展速度展开讨论：有评论者称碰撞攻击已推进到 38 步、成本降至约 2^53.58 次压缩，也有人提到已有更高轮数攻击，但这些对比未经本条目来源核实。另有评论者认为 AI 正在加速密码分析、主张配置更大的安全裕度，也有人询问“步”和“轮”的术语差异。
+**「社区讨论」** 评论区中，wqtz 认为技术文档写作是受 AI 冲击最严重的岗位之一，并称身边不少从业者被裁；NordSteve 则报告用 Claude 为大量变更生成文档时，结果混杂有用信息、错误和过度解释，仍需比许多被记录功能更多的人工指导。SEJeff 回顾 Michael Kerrisk 从 2004 年到 2021 年维护该项目，并称如今后继者也停止维护是巨大损失；protortyp 则强调清晰手册页对学习和工作的实际价值。
 
 <details><summary>参考链接</summary>
 <ul>
-<li><a href="https://eprint.iacr.org/2026/3595">New Collision Attacks on SHA-512 - eprint.iacr.org</a></li>
-<li><a href="https://quantumauditlab.com/en/articles/sha-512-38-step-collision-attack-explained/">SHA-512 38-Step Collision Attack: Is SHA-512 Broken?</a></li>
-<li><a href="https://petronellatech.com/blog/first-practical-sha-512-collision-attacks-reach-38-steps/">First Practical SHA-512 Collision Attacks Reach 38 Steps</a></li>
+<li><a href="https://fosswire.org/news/linux-man-pages-maintainer-alejandro-colomar-pauses-work-as">Linux man-pages maintainer Alejandro Colomar pauses work as ...</a></li>
+<li><a href="https://lwn.net/Articles/1116771/">A pause for man-pages maintenance - lwn.net</a></li>
+<li><a href="https://technewsreel.com/software-and-development/linux-man-pages-maintenance-suspended-indefinitely-over-funding-shortfall">Linux man-pages maintenance suspended indefinitely over ...</a></li>
+<li><a href="https://man7.org/linux/man-pages/man7/man-pages.7.html">man - pages (7) - Linux manual page</a></li>
 
 </ul>
 </details>
 
-**标签**: `#cryptography`, `#SHA-512`, `#collision attacks`, `#cryptanalysis`, `#security`
+**标签**: `#Linux`, `#man-pages`, `#documentation`, `#open-source`, `#maintainer-funding`
 
 ---
 
 <a id="item-tech-news-7"></a>
-### [英伟达 AI 芯片占全球 EUV 产能升至 6%–9%](https://epoch.ai/data-insights/nvidia-euv-capacity-share) ⭐️ 7.0/10
+### [Claude Desktop 被曝内置 Umber Finch 加密检查模块](https://twitter.com/addyosmani/status/2137276318526148657) ⭐️ 7.0/10
 
-Epoch AI 估计，英伟达的 AI 芯片在 2026 年使用了全球 EUV 光刻产能的 6%–9%，高于 2023 年的约 1%。这一比例上升意味着，随着份额扩大，AI 芯片生产将越来越依赖全球 EUV 产能的扩张速度。该数字是 Epoch AI 的估计区间，反映的是英伟达 AI 芯片而非全部 AI 芯片的产能占用。
+Anthropic 表示已关闭 Claude Desktop 中名为 “Umber Finch” 的设备检查测试；此前社区离线分析称，Windows 版该模块执行了 153 次系统查询并生成含 136 个字段的报告。据社区描述，报告覆盖硬件标识、系统语言与时区、代理与监听端口、键鼠操作、Secure Boot/TPM 状态、虚拟机特征，并检测 7890 端口是否运行 Clash 等代理内核；Claude Code 命令行版还被指另有涉及账号 ID、工作目录和 Git 分支的采集逻辑。评论者 tekacs 称该模块是约 255 KB 的加密二进制，本地无密钥，服务端门控后才通过 \`/device\_check\_token\` 下发密钥，并将加密报告回传 Anthropic，使静态检查和流量检查都难以验证其行为。Anthropic 称这项测试针对部分 Claude Desktop 账号，用于识别账号农场和转售访问权，未读取聊天内容且已关闭；技术细节仍来自社区报告，尚无独立分析或完整官方披露。
 
-hackernews · acossta · 12月27日 13:29 · [社区讨论](https://news.ycombinator.com/item?id=51073598)
+hackernews · stefan\_ · 12月28日 02:32 · [社区讨论](https://news.ycombinator.com/item?id=51080837)
 
-**「背景」** EUV（极紫外光刻）是量产先进制程芯片的关键步骤。Epoch AI 的分析指出，高带宽内存（HBM）贡献了约 60%的新增 EUV 曝光量，说明 AI 芯片对 EUV 产能的占用不仅来自 GPU，也来自配套的 HBM。
+**「背景」** 设备指纹式检查通常收集硬件、网络和系统配置信号，以识别多账号、账号共享或访问权转售等滥用。外媒报道将此次披露归因于 LiteLoaderCC 的离线测试，而非 Anthropic 主动公开；Anthropic 随后的回应才确认与反滥用测试有关。
 
-**「影响」** ASML 已上调 2026 年销售展望，理由是 AI 芯片需求令光刻产能趋紧，HBM 短缺已传导至光刻环节。由于 ASML 是 EUV 设备的唯一制造商，其每年约 60 台的产出和约 280 台的全球设备规模，决定了约 3000 万片先进晶圆启动/年的上限；AI 芯片占用份额上升会加重其与逻辑芯片、存储芯片客户对同一光刻产能的竞争。
+**「影响」** 对于在受管终端或高敏感环境中使用 Claude Desktop 的组织，直接后果是客户端需要按可能采集硬件与网络环境指纹的软件来审查：安全团队应核对部署版本、监控相关出站请求，并在无法独立审计时限制或隔离该客户端。Claude Code 还被指采集账号 ID、工作目录和 Git 分支等元数据，开发者应限制其在敏感仓库中的运行范围。
 
-**「社区讨论」** 有评论者担心，EUV 设备仅由一家荷兰公司供应，构成可被单点影响的脆弱环节；另一评论者声称约一半 EUV 产能已用于仅服务 AI 数据中心的 HBM，使初创企业更难依靠通用硬件进行创新。还有评论者提出，如果未来硅片成本趋近于零，算力瓶颈可能转向能源和散热。
+**「社区讨论」** 评论者的主要质疑集中在发布方式：tekacs 认为加密二进制加服务端门控让用户无法检查实际行为，AlexErrant 将其视为对厂商“好人”叙事的信任问题，Humans 则强调任何连接第三方推理服务、具备 shell 能力的编码代理都有较大攻击面。这些均为社区观点，不能替代对模块内容和网络行为的独立验证。
 
 <details><summary>参考链接</summary>
 <ul>
-<li><a href="https://news.lavx.hu/article/nvidia-s-ai-chips-use-6-9-of-world-euv-capacity-up-from-1-in-2023">Nvidia&#x27;s AI chips use 6–9% of world EUV capacity, up from 1% ...</a></li>
-<li><a href="https://www.implicator.ai/asml-didnt-raise-guidance-because-ai-is-booming-it-raised-it-because-machine-time-is-scarce/">ASML raises 2026 outlook as chip capacity tightens</a></li>
-<li><a href="https://liveinthefuture.org/stories/asml-euv-bottleneck-ai-chip-ceiling">ASML Builds 60 Machines a Year. They&#x27;re the Bottleneck for Every AI ...</a></li>
+<li><a href="https://www.indiatoday.in/technology/news/story/anthropic-caught-secretly-checking-130-pc-details-on-claude-desktop-and-now-turns-it-off-3069816-2026-12-28">Anthropic caught secretly checking 130 PC details on Claude ...</a></li>
+<li><a href="https://www.searchenginejournal.com/anthropic-confirms-claude-desktop-spying-was-a-test/603119/">Anthropic Confirms Claude Desktop Spying Was A Test</a></li>
 
 </ul>
 </details>
 
-**标签**: `#AI hardware`, `#semiconductors`, `#EUV lithography`, `#supply chain`, `#Nvidia`
+**标签**: `#security`, `#privacy`, `#AI tooling`, `#Anthropic`, `#software supply chain`
 
 ---
 
 <a id="item-tech-news-8"></a>
-### [SK 海力士提前量产 HBM4E，八层 32 GB 版本先行](https://www.bloomberg.com/news/articles/2026-12-27/sk-hynix-starts-mass-output-of-hbm4e-early-amid-samsung-rivalry) ⭐️ 7.0/10
+### [FastAPI 通过 FastMCP 支持 MCP 工具](https://fastapi.tiangolo.com/tutorial/mcp/) ⭐️ 7.0/10
 
-SK 海力士 12 月 27 日宣布已完成 HBM4E 开发并比原计划提前启动量产，首批为八层 32 GB 堆栈（由 8 颗 32 Gb DRAM 裸片垂直堆叠），用于 AI 加速器。该产品采用第六代 10 纳米级 DRAM 工艺、12 纳米基底芯片和 Advanced MR-MUF 封装，每引脚速率超过 16 Gbps，能效较上一代 HBM4 提升逾 20%。公司今年 6 月已开始送样 12 层 48 GB 版本，但此次先行量产的是八层版本。SK 海力士未披露量产规模、价格或客户；彭博社称此举正值与三星电子竞争加剧。
+FastAPI 现已通过 FastMCP 支持 MCP，官方教程说明如何让 Python API 向 MCP 客户端暴露工具，面向希望在现有 FastAPI 项目中接入 AI 代理的开发者。按社区评论，这项能力是把 FastMCP 依赖打包进 FastAPI；已经同时使用 FastAPI 和 FastMCP 的项目无需改动，除非希望由 FastAPI 管理依赖版本。评论引用的文档还警告，FastAPI 依赖（包括全局依赖）不会自动应用于 MCP 工具，默认任何能访问 MCP 服务器的人都能调用这些工具，开发者需在 MCP 层单独做鉴权。
 
-telegram · zaihuapd · 12月27日 06:06
+hackernews · tiangolo · 12月28日 12:43 · [社区讨论](https://news.ycombinator.com/item?id=51086720)
 
-**「背景」** HBM4E 是面向 AI 加速器的高带宽内存，SK 海力士今年 6 月已开始送样 12 层 48 GB 版本，早于此次量产的 8 层 32 GB 版本。路透社称，作为英伟达供应商，SK 海力士正试图抵御三星电子的追赶；TrendForce 报道称，三星正在缩小 HBM 差距，并可能在 2027 年于市场份额上反超。
+**「背景」** MCP（Model Context Protocol）用于让 AI 代理连接外部工具和数据源。此前社区项目 fastapi\_mcp 已提供把 FastAPI 应用暴露为 MCP 工具、并复用现有 FastAPI 依赖做鉴权的方案，此次 FastAPI 的官方支持则直接基于 FastMCP。
 
-**「影响」** 对 AI 加速器设计而言，8 层 32 GB 的 HBM4E 可在不增加堆叠层数的情况下，把单栈容量从 HBM4 在 8 层封装下的 24 GB 提高到 32 GB（据 Tom's Hardware 报道）。不过 SK 海力士未披露量产规模、价格或客户，实际供货节奏和导入范围仍不明确；三星据报已将 48 GB HBM4E 量产提前至 2027 年 3 月，更高容量版本随后加入竞争。
+**「影响」** 如果团队沿用路由上的 FastAPI Depends 认证来保护新暴露的工具，MCP 客户端仍可能直接调用这些工具；评论指出，仅用 Depends\(\) 声明的参数还可能被 FastMCP 暴露为客户端可填参数，因此上线前应显式保护 MCP 工具并审查参数映射。
+
+**「社区讨论」** 有评论者报告，这项集成只是把 FastMCP 作为依赖打包进 FastAPI，已经使用 FastAPI 和 FastMCP 的项目无需迁移，除非希望由 FastAPI 管理版本；也有人质疑它与普通 REST 端点加 API 文档有何区别。另有评论认为 MCP 的信任边界不足，建议用用户认证换取短期、窄权限令牌，而不是让代理长期持有令牌。
 
 <details><summary>参考链接</summary>
 <ul>
-<li><a href="https://www.trendforce.com/news/2026/12/28/news-sk-hynix-hits-hbm4e-mass-production-milestone-betting-on-8-high-over-12-high-as-nvidia-demand-reportedly-shifts/">[News] SK hynix Hits HBM4E Mass Production Milestone, Betting ...</a></li>
-<li><a href="https://www.reuters.com/world/asia-pacific/sk-hynix-starts-hbm4e-chip-production-samsung-rivalry-intensifies-2026-12-27/">SK Hynix starts HBM4E chip production as Samsung rivalry ...</a></li>
-<li><a href="https://www.tomshardware.com/pc-components/dram/samsung-reportedly-fast-tracks-48gb-hbm4e-to-march-2027-second-straight-head-start-over-sk-hynix-despite-nvidias-reported-rubin-ultra-cuts">Samsung reportedly fast-tracks 48GB HBM 4 E to March 2027 ...</a></li>
+<li><a href="https://fastapi-mcp.tadata.com/advanced/auth">Authentication &amp; Authorization - FastAPI MCP</a></li>
+<li><a href="https://github.com/tadata-org/fastapi_mcp">GitHub - tadata-org/fastapi_mcp: Expose your FastAPI ...</a></li>
 
 </ul>
 </details>
 
-**标签**: `#HBM4E`, `#SK Hynix`, `#AI memory`, `#semiconductor packaging`, `#DRAM`
+**标签**: `#FastAPI`, `#Model Context Protocol`, `#Python`, `#AI agents`, `#API security`
 
 ---
 
 <a id="item-tech-news-9"></a>
-### [OpenAI 称其 AI 证明 BSD 猜想更强形式](https://the-decoder.com/openai-says-its-ai-has-now-solved-the-stronger-version-of-a-millennium-prize-problem/) ⭐️ 7.0/10
+### [特朗普拒签芯片出口管制法案，仍将自动成法](https://apnews.com/article/trump-china-chips-nvidia-controls-c71d4ef00d5decd2a4ab04734edd265d) ⭐️ 7.0/10
 
-据 The Decoder 报道，OpenAI 声称其内部 AI 已证明伯奇和斯温纳顿-戴尔（Birch and Swinnerton-Dyer，BSD）猜想的更强形式，并将证明发布在 GitHub 上。这一结果距离 OpenAI 于 12 月 19 日提出较弱形式的证明仅隔 6 天。报道称，该模型在过程中提出了两个新的数学理论，其中一个本身就横跨 4 篇配套长文。不过，这些证明仍需独立审查和验证，目前仍是未经确认的研究主张。
+美国总统特朗普表示不会签署《2026 年出口管制现代化法案》，称其“没有必要”“损害美中关系”且对美国国家安全“极其有害”，但他也不会行使否决权，因此该法案将于 2027 年 1 月 1 日自动生效。法案把对华先进 AI 芯片限制从商务部行政规则写入联邦法律，明确禁止英伟达 Blackwell 级别等顶级 AI 芯片对华出口，并将总处理性能（TPP）、DRAM 带宽等门槛法定化，未来放松须由国会修法。其覆盖范围还延伸至全链条：要求受控芯片具备位置验证，对受关注国家实体通过境外云算力远程访问美制受控 AI 芯片实施许可管理，限制同型号受控芯片对华及澳门累计出货量不得超过在美国境内交付量的 50%，并把 ASML 光刻机、东京威力科创设备的维护服务纳入管制。法案同时纳入打击 AI 模型蒸馏的条款，将单次民事罚款上限从 30 万美元提高至 120 万美元或交易金额的 4 倍，并要求商务部在批准较低性能芯片出口许可前提前 15 天向国会提交申请及拟发许可证副本。
 
-telegram · zaihuapd · 12月27日 13:53
+telegram · zaihuapd · 12月28日 01:01
 
-**「背景」** BSD 猜想是七大千禧年大奖难题之一，涉及椭圆曲线与阿贝尔簇；其更强形式不仅包括曲线秩的等式，还包括对首项系数的精确公式。OpenAI 在 12 月 19 日先宣称其 AI 给出了较弱形式的证明，6 天后又发布了上述更强形式的结果。
+**「背景」** 此前美国对华芯片限制主要依赖商务部行政规则，行政部门在许可发放和松紧调整上拥有较大裁量空间。据 Al Jazeera 和 CBS 报道，这项法案在国会两院以足以推翻总统否决的多数通过，参议院于 12 月 20 日以一致同意程序快速放行。
 
-**「影响」** 由于结果仍需独立审查和验证，数论研究者在复核完成前只能将其视为待核验材料，不能当作已确立的 BSD 证明引用。验证还需覆盖模型提出的两个新理论，其中至少一个本身横跨 4 篇配套长文，这会增加同行审查所需的时间和专业投入。
+**「影响」** 据法案分析和律所解读，该法案（S.6088）整合五项提案，适用范围超出美国企业，全球出口商都需应对新的许可与合规要求。相关新增要求包括逐笔申请许可、受控芯片位置验证以及境外云算力访问许可；三星和 SK 海力士在华存储芯片工厂虽获豁免，仍须每年申请特定设备许可，欧盟委员会和荷兰政府则对域外管辖条款表示反对。
 
 <details><summary>参考链接</summary>
 <ul>
-<li><a href="https://cryptobriefing.com/openai-ai-birch-swinnerton-dyer-stronger-proof/">OpenAI says its AI proved the stronger Birch and Swinnerton-Dyer...</a></li>
+<li><a href="https://www.aljazeera.com/news/2026/12/28/trump-refuses-to-sign-us-congresss-effort-to-restrict-chip-sales-to-china">Trump refuses to sign US Congress’s effort to restrict chip sales to...</a></li>
+<li><a href="https://www.cbsnews.com/news/trump-chip-export-bill-will-not-sign-allow-to-move-forward/">Trump says he won&#x27;t sign chip export control bill, but... - CBS News</a></li>
+<li><a href="https://ai.intlaws.com/en/compliance/us/export-controls-modernization-act-2026-s6088/">Export Controls Modernization Act of 2026 (S.6088, Enrolled ...</a></li>
+<li><a href="https://www.gtlaw.com/en/insights/2026/12/us-congress-passes-sweeping-export-controls-modernization-act-of-2026-targeting-ai-chips-and-compute-but-impacting-all-exporters">US Congress Passes Sweeping Export Controls Modernization Act ...</a></li>
 
 </ul>
 </details>
 
-**标签**: `#AI for mathematics`, `#OpenAI`, `#automated theorem proving`, `#BSD conjecture`, `#research verification`
+**标签**: `#export controls`, `#semiconductors`, `#AI chips`, `#Nvidia`, `#US-China tech policy`
 
 ---
 
-## 财经新闻
+<a id="item-tech-news-10"></a>
+### [中国通报 Windows AI 开发环境挖矿窃密木马](https://www.chinanews.com.cn/gn/2026/12-28/10755870.shtml) ⭐️ 7.0/10
 
-<a id="item-finance-news-1"></a>
-### [前 11 月工业企业利润增长 14.8%，电子设备利润翻倍](https://www.peopleapp.com/column/30053859878-500007847075) ⭐️ 7.0/10
+中国国家计算机病毒应急处理中心等机构近日通报，境内发现一款针对 Windows 平台人工智能开发环境的木马，可伪装成系统服务长期驻留，并通过延时休眠和反调试规避检测。该木马能够运行 7 款挖矿程序、挖掘 30 余个币种，同时窃取 Claude Code、Cursor IDE 等 AI 编程助手、Telegram 和 Discord 等即时通信软件以及 18 款浏览器中保存的登录凭据。通报将风险指向使用上述工具的用户，但未给出样本哈希、入侵指标或查杀步骤。
 
-国家统计局 12 月 27 日公布，2026 年前 11 个月全国规模以上工业企业利润同比增长 14.8%，达到 7.45 万亿元人民币；其中电子设备制造业利润同比增长 103.1%。11 月单月利润同比增长 4.9%，国家统计局称，人工智能相关设备的持续需求带动了工业利润增长。
+telegram · zaihuapd · 12月28日 06:00
 
-telegram · zaihuapd · 12月27日 04:27
+**「背景」** 中国国家计算机病毒应急处理中心（CVERC）是中国负责计算机病毒疫情和网络攻击事件应急处置的专门机构，设有病毒防治产品检验中心和电子数据司法鉴定中心。
 
-**「背景」** 电子行业利润并非首次翻倍增长：国家统计局数据显示，1—7 月电子行业利润同比增长 1.1 倍，并拉动全部规模以上工业企业利润增长 9.3 个百分点。
-
-**「影响」** 据国家统计局解读，1—10 月，电子行业拉动全部规模以上工业企业利润增长 9.7 个百分点；人工智能算力需求持续增加，带动了存储芯片及周边制造等相关行业的利润增长。
+**「影响」** 公开通报没有附带入侵指标、样本哈希或查杀步骤，因此使用 Claude Code、Cursor 等工具的 Windows 开发者无法据此自查是否感染，也难以直接定位需要清理的伪装系统服务。在获得进一步技术细节前，受影响用户应按本机保存的 AI 编程助手、聊天软件和浏览器凭据可能已泄露来处置。
 
 <details><summary>参考链接</summary>
 <ul>
-<li><a href="https://juejin.cn/post/7678969473363935258">每天60秒读懂世界｜ 2026 年 8 月 28日@TOC 每天60秒读懂世界｜ 2026 ...</a></li>
-<li><a href="https://www.stats.gov.cn/sj/sjjd/202611/t20261127_1965950.html">国家统计局工业司首席统计师于卫宁解读2026年1—10月份工业企业利润数...</a></li>
+<li><a href="https://zh.wikipedia.org/wiki/%E4%B8%AD%E5%9B%BD%E5%9B%BD%E5%AE%B6%E8%AE%A1%E7%AE%97%E6%9C%BA%E7%97%85%E6%AF%92%E5%BA%94%E6%80%A5%E5%A4%84%E7%90%86%E4%B8%AD%E5%BF%83">中 国 国 家 计 算 机 病 毒 应 急 处 理 中 心 - 维基百科，自由的百科全书</a></li>
 
 </ul>
 </details>
 
-**标签**: `#中国经济`, `#工业企业利润`, `#电子设备制造`, `#人工智能需求`, `#宏观经济数据`
+**标签**: `#cybersecurity`, `#malware`, `#AI development tools`, `#credential theft`, `#cryptojacking`
+
+---
+
+## 科技博客
+
+<a id="item-tech-blog-1"></a>
+### [MAGI-2 在 vLLM-Omni 上的 Day-0 MoE 部署与诊断](https://vllm.ai/blog/2026-12-29-magi2-day0) ⭐️ 7.0/10
+
+rss · vLLM Blog · 12月29日 00:00
+
+**「背景」** vLLM-Omni 为 Sand.ai 可联合生成视频与立体声的 482B 参数 MoE 扩散 Transformer MAGI-2 提供 Day-0 支持；其 36 个 MoE 层每层包含 16 个路由头、每头 256 个专家，海量路由专家权重使多卡分片、显存占用与通信隐藏成为核心约束。
+
+**「方案」** 作者按路由头切分专家，配合 8 路 Ulysses 让每个工作进程拥有两个完整路由头及其 512 个专家；在专家选择前做 all-to-all、归约后再回传，使每令牌每路由头每方向只需传递一个 512 维向量，载荷不随每头激活 8 个专家而膨胀。精度方面，将 FlashInfer 路由专家从 BF16 换成 NVFP4，八卡 B300 的峰值显存由 173.42 GiB 降至 89.41 GiB，但单次运行时间仅从 113.36 秒变为 111.58 秒，作者明确不把 1.78 秒视为可复现加速；RGB 平均绝对误差也从 BF16 的 1.44 升至 7.23。卸载诊断表明，即使可匹配的权重拷贝都早于消费层完成，短片段仍有 178.26 ms 拷贝落在计算之外，说明与集合通信重叠不等于与计算重叠；H100 上更快的注意力把服务器时间从 62.16 秒降至 39.81 秒，却使 6.25% 的预取未赶上等待。B300 端到端优化在八卡和四卡上分别带来 8.0% 与 19.8% 的提升，但解码布局和权重放置随卡数改变，两个结果不能相互归因。
+
+**「启示」** 对超大 MoE 扩散模型，按路由粒度规划分片与通信、并用预取时序区分重叠对象，比追逐单点加速更具迁移价值；同时作者的单次计时、输出漂移和混杂对比提醒，Day-0 性能结论仍需谨慎解读。
+
+**标签**: `#MoE inference`, `#diffusion transformers`, `#GPU memory and offload`, `#quantization`, `#vLLM-Omni`
+
+---
+
+<a id="item-tech-blog-2"></a>
+### [从厂商分支到原生插件：vLLM Ascend 架构演进](https://vllm.ai/blog/2026-12-28-vllm-ascend-hardware-plugin) ⭐️ 7.0/10
+
+rss · vLLM Blog · 12月28日 00:00
+
+**「背景」** 早期 Ascend NPU 接入 vLLM 依赖滞后的厂商分支，或在核心代码中散落设备判断。作者称，vllm-ascend 先以树外 Python 插件验证了 Platform、Worker、AttentionBackend 等组件的动态加载路径，随后将 V1 引擎成熟、更深插件钩子和上游兼容列为下一阶段挑战。
+
+**「方案」** 为此，vLLM Ascend 沿启动、执行、KV 缓存与图回放分层接入。它通过 platform\_plugins 延迟发现 NPUPlatform，并用 general\_plugins 在各 EngineCore 和 worker 子进程注册组件；NPUPlatform 负责量化后端、KV dtype、Worker、Model Runner V2、通信及注意力与 MoE 后端选择。当后端选择不够时，作者称应在信息仍完整的最窄边界拦截：@CustomOp.register\_oot 在构造时替换算子并重排 FRACTAL\_NZ 权重，集中管理 30 多个核心模块；PluggableLayer 替换 MLA、MoE 等复合块，把未拆分张量送入融合 NPU 内核；Triton Dispatcher 按对象身份重绑定 gumbel\_sample 等内核，避免依赖导入位置。KV 缓存则借 dtype handler、异构 KVCacheSpec 和 AscendKVCacheConfigBuilder 表达分块与放置，ACLGraph 在运行时切分捕获静态段并原位更新注意力参数。对 Day-0 模型，团队以 ModelRegistry 树外注册配合受控临时补丁过渡，并用上游 PR 静态接口分析和双基线 CI 保持兼容。
+
+**「启示」** 作者的核心结论是：硬件后端应把优化放在算子、复合层和缓存规划等最窄且信息完整的扩展边界，并随上游钩子成熟逐步退掉临时补丁，从而兼顾 Day-0 交付与长期维护。Model Runner V2 中数据就绪与同步时机的契约仍有待与上游共同设计。
+
+**标签**: `#vLLM`, `#hardware plugins`, `#Ascend NPU`, `#KV cache`, `#plugin architecture`
 
 ---
 {% endraw %}
