@@ -2,8 +2,9 @@ name: Daily Horizon Summary
 
 on:
   schedule:
-    # GitHub scheduled workflows use UTC. 00:00 UTC = 08:00 Asia/Shanghai (UTC+8).
-    - cron: '0 0 * * *'
+    # GitHub scheduled workflows use UTC. 13:55 UTC = 21:55 Asia/Shanghai (UTC+8).
+    # Minute :55 and avoiding UTC 00:00/06:00/12:00 reduce GitHub scheduler delay.
+    - cron: '55 13 * * *'
   workflow_dispatch:      # Allow manual trigger
 
 jobs:
